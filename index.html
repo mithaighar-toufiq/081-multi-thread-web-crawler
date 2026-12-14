@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#81 Multi Thread Web Crawler — Advanced</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Crawler logo"><circle cx="32" cy="32" r="7" fill="#f2b33d"/><g stroke="#35c48d" stroke-width="3"><path d="M32 25V10M38 28l13-9M39 36l14 6M32 39v15M25 36l-14 6M26 28L13 19"/></g><g fill="#e8efe9"><circle cx="32" cy="8" r="5"/><circle cx="53" cy="17" r="5"/><circle cx="55" cy="44" r="5"/><circle cx="32" cy="56" r="5"/><circle cx="9" cy="44" r="5"/><circle cx="11" cy="17" r="5"/></g></svg>
+<div><h1>#81 Multi Thread Web Crawler</h1><div class="sub">Worker-pool BFS over a generated local web graph &nbsp;<span class="badge">Advanced</span></div></div>
+<div class="sim"><strong>SIMULATION ONLY.</strong> No real crawling, no network requests. Every page, link, delay and status code below is generated locally in your browser.</div>
+</header>
+<main><div class="grid">
+<section>
+<div class="card"><h2>Crawl controls</h2>
+<label for="seed">Seed page (simulated URL)</label><input id="seed" value="sim://atlas.example/">
+<label for="workers">Workers (1–16)</label><input id="workers" type="number" min="1" max="16" value="6">
+<label for="depth">Depth limit (0–10)</label><input id="depth" type="number" min="0" max="10" value="4">
+<label for="maxPages">Max pages (1–240)</label><input id="maxPages" type="number" min="1" max="240" value="160">
+<label for="rate">Rate limit — starts / sim-second (1–100)</label><input id="rate" type="number" min="1" max="100" value="24">
+<label for="respect"><input id="respect" type="checkbox" checked style="width:auto"> Respect robots.txt rules</label>
+<div class="row"><button id="startBtn">Start crawl</button><button id="pauseBtn" class="secondary" disabled>Pause</button><button id="resetBtn" class="secondary">Reset</button></div>
+<div id="error" class="err" role="alert"></div><div id="msg" class="okmsg"></div>
+</div>
+<div class="card"><h2>Generated graph</h2><div id="graphInfo" class="queue"></div>
+<h2 style="margin-top:18px">robots.txt (simulated)</h2><div class="queue">User-agent: *<br>Disallow: /private/<br>Disallow: /admin/<br>Disallow: /checkout/<br>Crawl-delay: honoured via rate limit</div></div>
+<div class="card"><h2>BFS queue (next up)</h2><div id="queue" class="queue">Queue is empty.</div></div>
+</section>
+<section>
+<div class="card"><h2>Live stats</h2><div class="stats" id="stats"></div></div>
+<div class="card"><h2>Throughput — pages/sec &amp; queue size</h2><canvas id="chart" width="900" height="260"></canvas>
+<div class="queue"><span style="color:#f2b33d">— pages/sec</span> &nbsp; <span style="color:#35c48d">— queue size</span></div></div>
+<div class="card"><h2>Worker pool</h2><div id="workerGrid" class="workers"></div></div>
+<div class="card"><h2>Results</h2>
+<div class="row" style="margin:0 0 12px"><select id="filter" style="max-width:220px"><option value="">All statuses</option><option>200</option><option>301</option><option>404</option><option>500</option><option>ROBOTS</option></select>
+<input id="search" placeholder="Filter by URL text" style="max-width:320px"></div>
+<div class="scroll"><table><thead><tr><th>#</th><th>URL</th><th>Status</th><th>Depth</th><th>Worker</th><th>Latency</th><th>Links found</th></tr></thead><tbody id="results"></tbody></table></div>
+</div>
+</section></div></main>
+<footer>Built by MITHAIGHAR TOUFIQ &nbsp;·&nbsp; Project #81 · Advanced · Simulated data only</footer>
+<script src="script.js"></script></body></html>
